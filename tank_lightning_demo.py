@@ -92,7 +92,7 @@ def show_controls():
 
     print("\nOther Controls")
     print("  - S Key: Stop/Restart scene rotation")
-    print("  - R Key: Reset escene and turret rotation")
+    print("  - R Key: Reset scene and turret rotation")
     print("  - ESC Key: Exit the program")
 
     print("\n------------------------------------------------------------------")
