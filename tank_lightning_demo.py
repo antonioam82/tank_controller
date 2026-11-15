@@ -5,6 +5,7 @@ from OpenGL.GL import *
 from OpenGL.GLU import gluPerspective
 import os
 import time
+import math
 
 # DIMENSIONES DEL GRID
 grid_size = 20
@@ -102,14 +103,14 @@ if __name__ == "__main__":
     pygame.init()
     display = (800, 600)
     pygame.display.gl_set_attribute(pygame.GL_DEPTH_SIZE, 24)
-    #pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLEBUFFERS, 1)  #antialiasing
-    #pygame.display.gl_set_attribute(GL_MULTISAMPLESAMPLES, 6)         #antialiasing
+    pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLEBUFFERS, 1)  #antialiasing
+    pygame.display.gl_set_attribute(GL_MULTISAMPLESAMPLES, 6)         #antialiasing
 
     pygame.display.set_mode(display, DOUBLEBUF | OPENGL)
 
-    #glEnable(GL_MULTISAMPLE)                                          #antialiasing
-    #glEnable(GL_LINE_SMOOTH)                                          #antialiasing
-    #glHint(GL_LINE_SMOOTH_HINT, GL_NICEST)                            #antialiasing
+    glEnable(GL_MULTISAMPLE)                                          #antialiasing
+    glEnable(GL_LINE_SMOOTH)                                          #antialiasing
+    glHint(GL_LINE_SMOOTH_HINT, GL_NICEST)                            #antialiasing
 
     # PROYECCIÓN: solo la perspectiva
     glMatrixMode(GL_PROJECTION)
@@ -160,6 +161,7 @@ if __name__ == "__main__":
     tower_y_rot = 0.0
     scene_x_rot = 35.0
     scale = 1.0
+    act_tower_anim = False
     
     show_controls()
 
@@ -180,7 +182,8 @@ if __name__ == "__main__":
                     rotating = not rotating
 
                 elif event.key == pygame.K_b:
-                    tower_y_rot = 0.0
+                    #tower_y_rot = 0.0
+                    act_tower_anim = True
                 
                 elif event.key == pygame.K_r:
                     glLoadIdentity()
@@ -204,6 +207,16 @@ if __name__ == "__main__":
             scene_x_rot += 40.0 * dt
         elif keys[K_g]:
             scene_x_rot -= 40.0 * dt
+
+        if act_tower_anim:
+            normal = (tower_y_rot + 180) % 360 - 180
+            diff = -normal
+            if abs(diff) > 0.1:
+                tower_y_rot += math.copysign(min(abs(diff), 60.0 * dt), diff)
+            else:
+                tower_y_rot = 0.0
+                act_tower_anim = False
+       
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
 
