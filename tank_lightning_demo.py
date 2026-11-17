@@ -98,19 +98,18 @@ def show_controls():
 
     print("\n------------------------------------------------------------------")
 
-
-if __name__ == "__main__":
+def main():
     pygame.init()
     display = (800, 600)
     pygame.display.gl_set_attribute(pygame.GL_DEPTH_SIZE, 24)
-    pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLEBUFFERS, 1)  #antialiasing
-    pygame.display.gl_set_attribute(GL_MULTISAMPLESAMPLES, 6)         #antialiasing
+    #pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLEBUFFERS, 1)  #antialiasing
+    #pygame.display.gl_set_attribute(GL_MULTISAMPLESAMPLES, 6)         #antialiasing
 
     pygame.display.set_mode(display, DOUBLEBUF | OPENGL)
 
-    glEnable(GL_MULTISAMPLE)                                          #antialiasing
-    glEnable(GL_LINE_SMOOTH)                                          #antialiasing
-    glHint(GL_LINE_SMOOTH_HINT, GL_NICEST)                            #antialiasing
+    #glEnable(GL_MULTISAMPLE)                                          #antialiasing
+    #glEnable(GL_LINE_SMOOTH)                                          #antialiasing
+    #glHint(GL_LINE_SMOOTH_HINT, GL_NICEST)                            #antialiasing
 
     # PROYECCIÓN: solo la perspectiva
     glMatrixMode(GL_PROJECTION)
@@ -143,7 +142,7 @@ if __name__ == "__main__":
     model_nrm_vbo = upload(normals)
     model_count = len(positions)
     ground = -float(vertices[:, 1].min()) + 0.01   # sube el modelo para que su base apoye sobre el grid
-    
+
     # TORRE2
     obj_base2 = os.path.join(base, "tanque", "torre2.obj")
     vertices, faces = load_obj(obj_base2)
@@ -162,7 +161,7 @@ if __name__ == "__main__":
     scene_x_rot = 35.0
     scale = 1.0
     act_tower_anim = False
-    
+
     show_controls()
 
     running = True
@@ -184,7 +183,7 @@ if __name__ == "__main__":
                 elif event.key == pygame.K_b:
                     #tower_y_rot = 0.0
                     act_tower_anim = True
-                
+
                 elif event.key == pygame.K_r:
                     glLoadIdentity()
                     scale = 1.0
@@ -192,7 +191,7 @@ if __name__ == "__main__":
                     tower_y_rot = 0.0
 
         keys = pygame.key.get_pressed()
-            
+
         if keys[K_m]:
             tower_y_rot += 40.0 * dt
         elif keys[K_n]:
@@ -216,7 +215,7 @@ if __name__ == "__main__":
             else:
                 tower_y_rot = 0.0
                 act_tower_anim = False
-       
+
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
 
@@ -231,7 +230,7 @@ if __name__ == "__main__":
         glLightfv(GL_LIGHT0, GL_POSITION, (0.3, 1.0, 0.5, 0.0))   # luz fija en el mundo
         glRotatef(angle, 0, 1, 0)
         glScalef(scale,scale,scale)
- 
+
         if rotating:
             angle += 15.0 * dt
         else:
@@ -245,34 +244,8 @@ if __name__ == "__main__":
         glVertexPointer(3, GL_FLOAT, 0, None)
         glDrawArrays(GL_LINES, 0, line_count)
 
-        # --- MODELOS (relleno, iluminado) ---
-
-        '''# RESTO TANAQUE
-        glEnable(GL_LIGHTING)
-        glEnableClientState(GL_NORMAL_ARRAY)
+        # -------------- RENDERIZADO MODELOS ----------------
         glPushMatrix()
-        glTranslatef(0.0, ground, 0.0)     # apoya el modelo sobre el grid
-        glColor3f(0.35, 0.65, 0.35)
-        glBindBuffer(GL_ARRAY_BUFFER, model_pos_vbo)
-        glVertexPointer(3, GL_FLOAT, 0, None)
-        glBindBuffer(GL_ARRAY_BUFFER, model_nrm_vbo)
-        glNormalPointer(GL_FLOAT, 0, None)
-        glDrawArrays(GL_TRIANGLES, 0, model_count)
-        # TORRE2
-        glPushMatrix()
-        #glTranslatef(0.0, ground, 0.0) 
-        #glColor3f(0.35, 0.65, 0.35)
-        glBindBuffer(GL_ARRAY_BUFFER, model_pos_vbo2)
-        glVertexPointer(3, GL_FLOAT, 0, None)
-        glBindBuffer(GL_ARRAY_BUFFER, model_nrm_vbo2)
-        glNormalPointer(GL_FLOAT, 0, None)
-        glDrawArrays(GL_TRIANGLES, 0, model_count2)
-        glPopMatrix()
-
-        glPopMatrix()'''
-        
-        # ----------- SUSTITUYE AL BLOQUE DE ARRIBA -----------
-        glPushMatrix() 
         glColor3f(0.35, 0.65, 0.35)
         glTranslatef(0.0, ground, 0.0)
         draw_model(model_pos_vbo,model_nrm_vbo,model_count)
@@ -291,3 +264,7 @@ if __name__ == "__main__":
 
     glDeleteBuffers(5, [line_vbo, model_pos_vbo, model_nrm_vbo, model_pos_vbo2, model_nrm_vbo2])
     pygame.quit()
+
+
+if __name__ == "__main__":
+    main()
