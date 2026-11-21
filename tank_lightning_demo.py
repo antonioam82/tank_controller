@@ -6,6 +6,7 @@ from OpenGL.GLU import gluPerspective
 import os
 import time
 import math
+import argparse
 
 # DIMENSIONES DEL GRID
 grid_size = 20
@@ -98,18 +99,23 @@ def show_controls():
 
     print("\n------------------------------------------------------------------")
 
-def main():
+def main_loop(args):
     pygame.init()
     display = (800, 600)
     pygame.display.gl_set_attribute(pygame.GL_DEPTH_SIZE, 24)
-    #pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLEBUFFERS, 1)  #antialiasing
-    #pygame.display.gl_set_attribute(GL_MULTISAMPLESAMPLES, 6)         #antialiasing
 
-    pygame.display.set_mode(display, DOUBLEBUF | OPENGL)
+    if args.antialiasing:
+        pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLEBUFFERS, 1)          #antialiasing
+        pygame.display.gl_set_attribute(GL_MULTISAMPLESAMPLES, args.antialiasing) #antialiasing
 
-    #glEnable(GL_MULTISAMPLE)                                          #antialiasing
-    #glEnable(GL_LINE_SMOOTH)                                          #antialiasing
-    #glHint(GL_LINE_SMOOTH_HINT, GL_NICEST)                            #antialiasing
+        pygame.display.set_mode(display, DOUBLEBUF | OPENGL)
+
+        glEnable(GL_MULTISAMPLE)                                                  #antialiasing
+        glEnable(GL_LINE_SMOOTH)                                                  #antialiasing
+        glHint(GL_LINE_SMOOTH_HINT, GL_NICEST)                                    #antialiasing
+
+    else:
+        pygame.display.set_mode(display, DOUBLEBUF | OPENGL)
 
     # PROYECCIÓN: solo la perspectiva
     glMatrixMode(GL_PROJECTION)
@@ -267,4 +273,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(prog="tank_lightning_demo", conflict_handler='resolve',
+                                     description="Simple tank lightning demo",
+                                     allow_abbrev=False)
+    parser.add_argument('-aa', '--antialiasing', type=int, choices=[0, 2, 4, 6, 8], default=0,
+                        help="MSAA samples (0 = off). Lower it for very dense models")
+
+    args = parser.parse_args()
+    main_loop(args)
+
