@@ -57,23 +57,27 @@ def upload(array):
     glBufferData(GL_ARRAY_BUFFER, array.nbytes, array, GL_STATIC_DRAW)
     return vbo
 
-
 def create_grid():
     line_data = []
+
     for x in range(-grid_size, grid_size + 1, grid_spacing):
         line_data += [x, 0, -grid_size, x, 0, grid_size]
     for z in range(-grid_size, grid_size + 1, grid_spacing):
         line_data += [-grid_size, 0, z, grid_size, 0, z]
     line_vertices = np.array(line_data, dtype=np.float32)
+    
     return upload(line_vertices), len(line_vertices) // 3
 
-def draw_model(pos_vbo,nrm_vbo,m_count):
+def bind_model(pos_vbo, nrm_vbo):
     glEnable(GL_LIGHTING)
     glEnableClientState(GL_NORMAL_ARRAY)
     glBindBuffer(GL_ARRAY_BUFFER, pos_vbo)
     glVertexPointer(3, GL_FLOAT, 0, None)
     glBindBuffer(GL_ARRAY_BUFFER, nrm_vbo)
     glNormalPointer(GL_FLOAT, 0, None)
+
+def draw_model(pos_vbo, nrm_vbo, m_count):
+    bind_model(pos_vbo, nrm_vbo)
     glDrawArrays(GL_TRIANGLES, 0, m_count)
 
 def show_controls():
@@ -98,6 +102,22 @@ def show_controls():
     print("  - ESC Key: Exit the program")
 
     print("\n------------------------------------------------------------------")
+
+def create_ground():
+    s = grid_size
+    verts = np.array([
+        -s, -0.02, -s,
+         s, -0.02, -s,
+         s, -0.02,  s,
+        -s, -0.02,  s,
+    ], dtype=np.float32)
+    normals = np.array([
+        0, 1, 0,
+        0, 1, 0,
+        0, 1, 0,
+        0, 1, 0,
+    ], dtype=np.float32)
+    return upload(verts), upload(normals)
 
 def main_loop(args):
     pygame.init()
@@ -136,7 +156,9 @@ def main_loop(args):
 
     # GRID
     line_vbo, line_count = create_grid()
-
+    # SUELO
+    ground_pos_vbo, ground_nrm_vbo = create_ground()
+ 
     # MODELOS OBJ -----------------------------------------------------------------------------------------
     base = os.path.dirname(os.path.abspath(__file__))
 
@@ -242,6 +264,12 @@ def main_loop(args):
         else:
             angle += 0.0
 
+        # --- SUELO ---
+        glColor3f(0.1,0.5,0.4)
+        glEnableClientState(GL_VERTEX_ARRAY)
+        bind_model(ground_pos_vbo, ground_nrm_vbo)
+        glDrawArrays(GL_QUADS, 0, 4)
+
         # --- GRID (sin iluminación) ---
         glDisable(GL_LIGHTING)
         glEnableClientState(GL_VERTEX_ARRAY)
@@ -268,7 +296,9 @@ def main_loop(args):
         pygame.display.flip()
         clock.tick(60)
 
-    glDeleteBuffers(5, [line_vbo, model_pos_vbo, model_nrm_vbo, model_pos_vbo2, model_nrm_vbo2])
+    glDeleteBuffers(7, [line_vbo, model_pos_vbo, model_nrm_vbo,
+                    model_pos_vbo2, model_nrm_vbo2,
+                    ground_pos_vbo, ground_nrm_vbo])
     pygame.quit()
 
 
