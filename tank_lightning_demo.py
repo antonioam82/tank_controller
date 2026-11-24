@@ -86,6 +86,8 @@ def show_controls():
     print("\nScene / Camera Controls:")
     print("  - F Key: Tilt camera upward")
     print("  - G Key: Tilt camera downward")
+    print("  - R Key: Rotate scene clockwise")
+    print("  - T Key: Rotate scene counterclockwise")
 
     print("\nTurret Controls:")
     print("  - M Key: Rotate turret clockwise")
@@ -98,7 +100,7 @@ def show_controls():
 
     print("\nOther Controls")
     print("  - S Key: Stop/Restart scene rotation")
-    print("  - R Key: Reset scene and turret rotation")
+    print("  - L Key: Reset scene and turret rotation")
     print("  - ESC Key: Exit the program")
 
     print("\n------------------------------------------------------------------")
@@ -212,8 +214,10 @@ def main_loop(args):
                     #tower_y_rot = 0.0
                     act_tower_anim = True
 
-                elif event.key == pygame.K_r:
+                elif event.key == pygame.K_l:
                     glLoadIdentity()
+                    rotating = True
+                    angle = 0.0
                     scale = 1.0
                     scene_x_rot = 35.0
                     tower_y_rot = 0.0
@@ -229,6 +233,15 @@ def main_loop(args):
             scale += 0.1
         elif keys[K_x]:
             scale -= 0.1
+
+        if keys[K_r]:
+            if rotating:
+                rotating = False
+            angle -= 40.0 * dt
+        elif keys[K_t]:
+            if rotating:
+                rotating = False
+            angle += 40.0 * dt
 
         if keys[K_f]:
             scene_x_rot += 40.0 * dt
@@ -261,8 +274,6 @@ def main_loop(args):
 
         if rotating:
             angle += 15.0 * dt
-        else:
-            angle += 0.0
 
         # --- SUELO ---
         glColor3f(0.1,0.5,0.4)
