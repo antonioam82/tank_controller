@@ -32,6 +32,13 @@ def load_obj(path):
                 faces.append(idx)
     return np.array(vertices, dtype=np.float32), faces
 
+def triangulate(faces):
+    tris = []
+    for face in faces:
+        for k in range(1, len(face) - 1):
+            tris += [face[0], face[k], face[k + 1]]
+    return np.array(tris, dtype=np.uint32)
+
 
 def main_loop():
     
@@ -41,6 +48,15 @@ def main_loop():
     # RESTO TANQUE
     obj_base = os.path.join(base, "tanque", "resto_tanque.obj")
     vertices, faces = load_obj(obj_base)
+    #print("RESTO TANQUE, CARAS")
+    #print(faces)
+
+    # TORRE
+    obj_base2 = os.path.join(base, "tanque", "torre2.obj")
+    vertices, faces = load_obj(obj_base2)
+    #print("TORRE, CARAS")
+    #print(faces)
+
 
 
 if __name__ == "__main__":
