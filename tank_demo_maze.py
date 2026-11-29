@@ -11,7 +11,44 @@ import argparse
 import numpy as np
 from pathlib import Path
 
+# DIMENSIONES GRID
 grid_size = 190
+grid_spacing = 1
+
+def load_obj(path):
+    vertices, faces = [], []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            parts = line.split()
+            if not parts or parts[0].startswith("#"):
+                continue
+            if parts[0] == "v":
+                vertices.append([float(x) for x in parts[1:4]])
+            elif parts[0] == "f":
+                idx = []
+                for token in parts[1:]:
+                    i = int(token.split("/")[0])
+                    idx.append(i - 1 if i > 0 else len(vertices) + i)
+                faces.append(idx)
+    return np.array(vertices, dtype=np.float32), faces
+
+
+def main_loop():
+    
+    # CARGA MODELO
+    base = os.path.dirname(os.path.abspath(__file__))
+    
+    # RESTO TANQUE
+    obj_base = os.path.join(base, "tanque", "resto_tanque.obj")
+    vertices, faces = load_obj(obj_base)
+
+
+if __name__ == "__main__":
+    main_loop()
+
+
+
+'''grid_size = 190
 grid_spacing = 1
 
 def load_object(filename):
@@ -186,5 +223,5 @@ def main():
     pygame.quit()
 
 if __name__ == "__main__":
-    main()
+    main()'''
 
