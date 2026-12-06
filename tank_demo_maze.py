@@ -66,19 +66,19 @@ def main_loop():
     obj_base = os.path.join(base, "tanque", "resto_tanque.obj")
     vertices, faces = load_obj(obj_base)
     positions, normals = built_flat_mesh(vertices, faces)
-    model_pos_vbo = upload(positions)
+    model_pos_vbo = upload(positions) # IDENTIFICADOR DEL BUFFER
+    #print("IDENTIFICADOR BUFFER1: ", model_pos_vbo)
     model_count = len(positions)
-    print("MODEL COUNT: ",model_count)
+    #print("MODEL COUNT: ",model_count)
 
     # TORRE
     obj_base2 = os.path.join(base, "tanque", "torre2.obj")
     vertices, faces = load_obj(obj_base2)
     positions, normals = built_flat_mesh(vertices, faces)
-    mode_pos_vbo = upload(positions)
+    mode_pos_vbo = upload(positions) # IDENTIFICADOR DEL BUFFER
+    #print("IDENTIFICADOR BUFFER2: ", mode_pos_vbo)
     model_count = len(positions)
-
-    print("MODEL2 COUNT: ", model_count)
-
+    #print("MODEL2 COUNT: ", model_count)
 
 
 if __name__ == "__main__":
