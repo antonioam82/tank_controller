@@ -39,8 +39,25 @@ def triangulate(faces):
             tris += [face[0], face[k], face[k + 1]]
     return np.array(tris, dtype=np.uint32)
 
+def built_flat_mesh(vertices, faces):
+    tri = triangulate(faces).reshape(-1,3)
+    tri_pos = vertices[tri]
+    n = np.cross(tri_pos[:, 1] - tri_pos[:, 0], tri_pos[:, 2] - tri_pos[:, 0])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    positions = tri_pos.reshape(-1, 3).astype(np.float32)
+    normals = np.repeat(n, 3, axis=0).astype(np.float32)
+    return positions, normals
+
+def upload(array):
+    vbo = glGenBuffers(1)
+    glBindBuffer(GL_ARRAY_BUFFER, vbo)
+    glBufferData(GL_ARRAY_BUFFER, array.nbytes, array, GL_STATIC_DRAW)
+    return vbo
 
 def main_loop():
+
+    pygame.init()
+    pygame.display.set_mode((800, 600), DOUBLEBUF | OPENGL)
     
     # CARGA MODELO
     base = os.path.dirname(os.path.abspath(__file__))
@@ -48,14 +65,19 @@ def main_loop():
     # RESTO TANQUE
     obj_base = os.path.join(base, "tanque", "resto_tanque.obj")
     vertices, faces = load_obj(obj_base)
-    #print("RESTO TANQUE, CARAS")
-    #print(faces)
+    positions, normals = built_flat_mesh(vertices, faces)
+    model_pos_vbo = upload(positions)
+    model_count = len(positions)
+    print("MODEL COUNT: ",model_count)
 
     # TORRE
     obj_base2 = os.path.join(base, "tanque", "torre2.obj")
     vertices, faces = load_obj(obj_base2)
-    #print("TORRE, CARAS")
-    #print(faces)
+    positions, normals = built_flat_mesh(vertices, faces)
+    mode_pos_vbo = upload(positions)
+    model_count = len(positions)
+
+    print("MODEL2 COUNT: ", model_count)
 
 
 
