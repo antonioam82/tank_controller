@@ -54,6 +54,14 @@ def upload(array):
     glBufferData(GL_ARRAY_BUFFER, array.nbytes, array, GL_STATIC_DRAW)
     return vbo
 
+def upload(array):
+    vbo = glGenBuffers(1)
+    glBindBuffer(GL_ARRAY_BUFFER, vbo)
+    glBufferData(GL_ARRAY_BUFFER, array.nbytes, array, GL_STATIC_DRAW)
+    return vbo
+
+
+
 def main_loop():
 
     pygame.init()
@@ -67,18 +75,18 @@ def main_loop():
     vertices, faces = load_obj(obj_base)
     positions, normals = built_flat_mesh(vertices, faces)
     model_pos_vbo = upload(positions) # IDENTIFICADOR DEL BUFFER
-    #print("IDENTIFICADOR BUFFER1: ", model_pos_vbo)
+    model_nrm_vbo = upload(normals)   # IDENTIFICADOR DEL BUFFER norms
+
     model_count = len(positions)
-    #print("MODEL COUNT: ",model_count)
+    ground = -float(vertices[:, 1].min()) + 0.01
 
     # TORRE
     obj_base2 = os.path.join(base, "tanque", "torre2.obj")
     vertices, faces = load_obj(obj_base2)
     positions, normals = built_flat_mesh(vertices, faces)
-    mode_pos_vbo = upload(positions) # IDENTIFICADOR DEL BUFFER
-    #print("IDENTIFICADOR BUFFER2: ", mode_pos_vbo)
-    model_count = len(positions)
-    #print("MODEL2 COUNT: ", model_count)
+    model_pos_vbo2 = upload(positions) # IDENTIFICADOR DEL BUFFER vert
+    model_nrm_vbo2 = upload(normals)   # IDENTIFICADOR DEL BUFFER norms
+    model_count2 = len(positions)
 
 
 if __name__ == "__main__":
