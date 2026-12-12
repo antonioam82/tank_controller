@@ -60,6 +60,18 @@ def upload(array):
     glBufferData(GL_ARRAY_BUFFER, array.nbytes, array, GL_STATIC_DRAW)
     return vbo
 
+def define_grid():
+    line_data = []
+    
+    for x in range(-grid_size, grid_size + 1, grid_spacing):
+        line_data += [x, 0, -grid_size, x, 0, grid_size]
+    for z in range(-grid_size, grid_size + 1, grid_spacing):
+        line_data += [-grid_size, 0, z, grid_size, 0, z]
+    line_vertices = np.array(line_data, dtype=np.float32)
+
+    return upload(line_vertices), len(line_vertices) // 3
+
+
 def main_loop():
 
     pygame.init()
@@ -67,6 +79,10 @@ def main_loop():
     
     # CARGA MODELO
     base = os.path.dirname(os.path.abspath(__file__))
+
+    # DIBUJAR GRID
+    line_vbo, line_count = define_grid()
+
     
     # RESTO TANQUE
     obj_base = os.path.join(base, "tanque", "resto_tanque.obj")
@@ -74,7 +90,6 @@ def main_loop():
     positions, normals = built_flat_mesh(vertices, faces)
     model_pos_vbo = upload(positions) # IDENTIFICADOR DEL BUFFER
     model_nrm_vbo = upload(normals)   # IDENTIFICADOR DEL BUFFER norms
-
     model_count = len(positions)
     ground = -float(vertices[:, 1].min()) + 0.01
 
@@ -113,8 +128,8 @@ def main_loop():
         pygame.display.flip()
         clock.tick(60)
  
-    glDeleteBuffers(4, [model_pos_vbo, model_nrm_vbo,
-                    model_pos_vbo2, model_nrm_vbo2])
+    glDeleteBuffers(6, [line_vbo, line_count, model_pos_vbo, 
+                        model_nrm_vbo, model_pos_vbo2, model_nrm_vbo2])
     pygame.quit()
         
     
