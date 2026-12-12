@@ -60,8 +60,6 @@ def upload(array):
     glBufferData(GL_ARRAY_BUFFER, array.nbytes, array, GL_STATIC_DRAW)
     return vbo
 
-
-
 def main_loop():
 
     pygame.init()
@@ -88,7 +86,38 @@ def main_loop():
     model_nrm_vbo2 = upload(normals)   # IDENTIFICADOR DEL BUFFER norms
     model_count2 = len(positions)
 
+    angle = 0.0
+    clock = pygame.time.Clock()
+    last_time = time.perf_counter()
+    rotating = True
+    tower_y_rot = 0.0
+    scene_x_rot = 35.0
+    scale = 1.0
 
+    running = True
+    while running:
+        now = time.perf_counter()
+        dt = min(now - last_time, 0.05)
+        last_time = now
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    running = False
+
+
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+    
+        pygame.display.flip()
+        clock.tick(60)
+ 
+    glDeleteBuffers(4, [model_pos_vbo, model_nrm_vbo,
+                    model_pos_vbo2, model_nrm_vbo2])
+    pygame.quit()
+        
+    
 if __name__ == "__main__":
     main_loop()
 
