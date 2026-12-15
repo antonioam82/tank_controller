@@ -127,6 +127,7 @@ def main_loop(args):
     pygame.display.gl_set_attribute(pygame.GL_DEPTH_SIZE, 24)
 
     if args.antialiasing:
+
         pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLEBUFFERS, 1)          #antialiasing
         pygame.display.gl_set_attribute(GL_MULTISAMPLESAMPLES, args.antialiasing) #antialiasing
 
