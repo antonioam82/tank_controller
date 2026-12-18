@@ -132,6 +132,7 @@ def main_loop():
         # WIREFRAME
         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
         glLineWidth(1.5)
+        glRotatef(0.2, 0.0, 1.0, 0.0)
 
         '''# POSICION DE CAMARA
         glLoadIdentity()
@@ -141,8 +142,8 @@ def main_loop():
         glRotatef(angle, 0, 1, 0)
         #glScalef(scale,scale,scale)'''
 
-        # --- GRID (sin iluminación) ---
-        glDisable(GL_LIGHTING)
+        # --- GRID ---
+        #glDisable(GL_LIGHTING)
         glEnableClientState(GL_VERTEX_ARRAY)
         glColor3f(1.0, 1.0, 1.0)
         glBindBuffer(GL_ARRAY_BUFFER, line_vbo)
