@@ -76,6 +76,10 @@ def main_loop():
 
     pygame.init()
     pygame.display.set_mode((800, 600), DOUBLEBUF | OPENGL)
+    gluPerspective(45, (800 / 600), 0.1, 90.0)
+    glTranslatef(0.0, 0.0, -10.0)
+    glEnable(GL_DEPTH_TEST)
+    glRotatef(35.0, 1.0, 0.0, 0.0)
     
     # CARGA MODELO
     base = os.path.dirname(os.path.abspath(__file__))
@@ -124,6 +128,29 @@ def main_loop():
 
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+
+        # WIREFRAME
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
+        glLineWidth(1.5)
+
+        '''# POSICION DE CAMARA
+        glLoadIdentity()
+        glTranslatef(0.0, 0.0, -10.0)
+        glRotatef(scene_x_rot, 1.0, 0.0, 0.0)
+        glLightfv(GL_LIGHT0, GL_POSITION, (0.3, 1.0, 0.5, 0.0))   # luz fija en el mundo
+        glRotatef(angle, 0, 1, 0)
+        #glScalef(scale,scale,scale)'''
+
+        # --- GRID (sin iluminación) ---
+        glDisable(GL_LIGHTING)
+        glEnableClientState(GL_VERTEX_ARRAY)
+        glColor3f(1.0, 1.0, 1.0)
+        glBindBuffer(GL_ARRAY_BUFFER, line_vbo)
+        glVertexPointer(3, GL_FLOAT, 0, None)
+        glDrawArrays(GL_LINES, 0, line_count)
+
+
+
     
         pygame.display.flip()
         clock.tick(60)
