@@ -80,6 +80,9 @@ def main_loop():
     glTranslatef(0.0, 0.0, -10.0)
     glEnable(GL_DEPTH_TEST)
     glRotatef(35.0, 1.0, 0.0, 0.0)
+    # WIREFRAME
+    glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
+    glLineWidth(1.1)
     
     # CARGA MODELO
     base = os.path.dirname(os.path.abspath(__file__))
@@ -130,8 +133,8 @@ def main_loop():
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
 
         # WIREFRAME
-        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
-        glLineWidth(1.5)
+        #glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
+        #glLineWidth(1.1)
         glRotatef(0.2, 0.0, 1.0, 0.0)
 
         '''# POSICION DE CAMARA
