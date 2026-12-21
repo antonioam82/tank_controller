@@ -307,6 +307,7 @@ def main_loop(args):
     #---------------------------------------
 
     bullets = []
+    yaw_values = {'front':-0.006, 'back': 0.006, 'right': -0.006, 'left': 0.006}
     stop_init = False
 
     clock = pygame.time.Clock()
@@ -469,6 +470,10 @@ def main_loop(args):
         elif keys[K_r]:
             rot_y -= 30.0 * dt
 
+        '''if keys[K_UP]:
+            grid_mov_z += 2.5
+            print(grid_mov_z)'''
+
         if keys[K_f]:
             #rot_x = 0.5
             #glRotatef(rot_x, 1.0, 0.0, 0.0)
@@ -585,7 +590,21 @@ def main_loop(args):
         if new_direction != direction:
            target_angle = DIRECTION_ANGLE[new_direction]
            rotating = True
-           grid_mov_x = grid_mov_z = 0.0
+           #grid_mov_x = grid_mov_z = 0.0
+           
+           # EFECTO DERRAPE
+           if direction == 'front' or direction == 'back':
+               if new_direction == 'front' or new_direction == 'back':
+                   grid_mov_z += yaw_values[direction]/2
+               else:
+                   grid_mov_z += yaw_values[direction]
+
+               #print(grid_mov_z)
+           elif direction == 'right' or direction == 'left':
+               if new_direction == 'right' or new_direction == 'left':
+                   grid_mov_x += yaw_values[direction]/2
+               else:
+                   grid_mov_x += yaw_values[direction]
 
         if not resetting:
 
