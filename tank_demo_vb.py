@@ -592,19 +592,19 @@ def main_loop(args):
            rotating = True
            #grid_mov_x = grid_mov_z = 0.0
            
-           # EFECTO DERRAPE
-           if direction == 'front' or direction == 'back':
+           # EFECTO INERCIA EN CAMBIO DE DIRECCION ======================================
+           if grid_mov_z != 0.0 and (direction == 'front' or direction == 'back'):
                if new_direction == 'front' or new_direction == 'back':
                    grid_mov_z += yaw_values[direction]/2
                else:
                    grid_mov_z += yaw_values[direction]
 
-               #print(grid_mov_z)
-           elif direction == 'right' or direction == 'left':
+           elif grid_mov_x != 0.0 and (direction == 'right' or direction == 'left'):
                if new_direction == 'right' or new_direction == 'left':
                    grid_mov_x += yaw_values[direction]/2
                else:
                    grid_mov_x += yaw_values[direction]
+           # ============================================================================
 
         if not resetting:
 
