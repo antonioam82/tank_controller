@@ -594,16 +594,10 @@ def main_loop(args):
            
            # EFECTO INERCIA EN CAMBIO DE DIRECCION ======================================
            if grid_mov_z != 0.0 and (direction == 'front' or direction == 'back'):
-               if new_direction == 'front' or new_direction == 'back':
-                   grid_mov_z += yaw_values[direction]/2
-               else:
-                   grid_mov_z += yaw_values[direction]
+               grid_mov_z += yaw_values[direction]
 
            elif grid_mov_x != 0.0 and (direction == 'right' or direction == 'left'):
-               if new_direction == 'right' or new_direction == 'left':
-                   grid_mov_x += yaw_values[direction]/2
-               else:
-                   grid_mov_x += yaw_values[direction]
+               grid_mov_x += yaw_values[direction]
            # ============================================================================
 
         if not resetting:
