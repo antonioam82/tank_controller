@@ -307,7 +307,7 @@ def main_loop(args):
     #---------------------------------------
 
     bullets = []
-    yaw_values = {'front':-0.006, 'back': 0.006, 'right': -0.006, 'left': 0.006}
+    yaw_values = {'front':-0.05, 'back': 0.05, 'right': 0.05, 'left': -0.05}
     stop_init = False
 
     clock = pygame.time.Clock()
