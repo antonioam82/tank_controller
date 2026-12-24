@@ -87,6 +87,11 @@ def draw_model(path,factor,units):
             glVertex3fv(v[vertex])
     glEnd()
 
+def check_speed(spd):
+    spd = float(spd)
+    if spd < 1.0:
+        raise argparse.ArgumentTypeError(f"Tank speed must be >= 1.0 ({spd} is not valid)")
+    return spd 
 
 def setup_view_ortho(display):
     glMatrixMode(GL_PROJECTION)
@@ -267,6 +272,8 @@ def main_loop(args):
     bullets = []
     bullet_speed = args.bullet_speed #15.0 #30.0 #0.2
     stop_init = False
+    yaw_values = {'front':-0.05, 'back': 0.05, 'right': 0.05, 'left': -0.05}
+
     tank_speed = args.tank_speed #2.0 #3.0
 
     #-------------------------------------------
@@ -556,7 +563,15 @@ def main_loop(args):
         if new_direction != direction:
             target_angle = DIRECTION_ANGLE[new_direction]
             rotating = True
-            grid_mov_x = grid_mov_z = 0.0
+            #grid_mov_x = grid_mov_z = 0.0
+
+            # EFECTO DE INERCIA EN CAMBIO DE DIRECCION =================================
+            if grid_mov_z != 0.0 and (direction == 'front' or direction == 'back'):
+                grid_mov_z += yaw_values[direction]
+            
+            elif grid_mov_x != 0.0 and (direction == 'right' or direction == 'left'):
+                grid_mov_x += yaw_values[direction]
+            # ==========================================================================
 
         if not resetting:
         
@@ -697,7 +712,7 @@ def main():
     )
     parser.add_argument('-alsg','--antialiasing',action='store_true',help='Activate antialiasing')
     parser.add_argument('-fs','--full_screen',action='store_true',help='View in full screen')
-    parser.add_argument('-spd','--tank_speed',type=float,default=2.0,help='Tank speed')
+    parser.add_argument('-spd','--tank_speed',type=check_speed,default=2.0,help='Tank speed')
     parser.add_argument('-bspd','--bullet_speed',type=float,default=15.0,help='Bullets speed')
     parser.add_argument('-rts','--rotation_speed',type=float,default=1.8,help='Direction rot speed')
     parser.add_argument('-f','--factor',type=float,default=0.0,help="Slope Scaling (Slope-Factor)")
