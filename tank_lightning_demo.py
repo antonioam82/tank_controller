@@ -151,6 +151,7 @@ def main_loop(args):
 
     # LUZ (solo se activa mientras se dibuja el modelo)
     glEnable(GL_LIGHT0)
+    glEnable(GL_NORMALIZE)
     glLightfv(GL_LIGHT0, GL_AMBIENT, (0.30, 0.30, 0.30, 1.0))
     glLightfv(GL_LIGHT0, GL_DIFFUSE, (0.85, 0.85, 0.85, 1.0))
     glLightModeli(GL_LIGHT_MODEL_TWO_SIDE, GL_TRUE)
