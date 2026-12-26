@@ -202,8 +202,8 @@ def main_loop():
         pygame.display.flip()
         clock.tick(60)
  
-    glDeleteBuffers(6, [line_vbo, line_count, model_pos_vbo, 
-                        model_nrm_vbo, model_pos_vbo2, model_nrm_vbo2])
+    glDeleteBuffers(5, [line_vbo, model_pos_vbo, model_nrm_vbo,
+                        model_pos_vbo2, model_nrm_vbo2])
     pygame.quit()
         
     
