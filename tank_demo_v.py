@@ -89,8 +89,8 @@ def draw_model(path,factor,units):
 
 def check_speed(spd):
     spd = float(spd)
-    if spd < 1.0:
-        raise argparse.ArgumentTypeError(f"Tank speed must be >= 1.0 ({spd} is not valid)")
+    if spd < 2.0:
+        raise argparse.ArgumentTypeError(f"Tank speed must be >= 2.0 ({spd} is not valid)")
     return spd 
 
 def setup_view_ortho(display):
