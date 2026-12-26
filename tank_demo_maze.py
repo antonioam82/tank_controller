@@ -54,12 +54,6 @@ def upload(array):
     glBufferData(GL_ARRAY_BUFFER, array.nbytes, array, GL_STATIC_DRAW)
     return vbo
 
-def upload(array):
-    vbo = glGenBuffers(1)
-    glBindBuffer(GL_ARRAY_BUFFER, vbo)
-    glBufferData(GL_ARRAY_BUFFER, array.nbytes, array, GL_STATIC_DRAW)
-    return vbo
-
 def define_grid():
     line_data = []
     
@@ -135,7 +129,7 @@ def main_loop():
         # WIREFRAME
         #glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
         #glLineWidth(1.1)
-        glRotatef(0.2, 0.0, 1.0, 0.0)
+        #glRotatef(0.2, 0.0, 1.0, 0.0)
 
         '''# POSICION DE CAMARA
         glLoadIdentity()
