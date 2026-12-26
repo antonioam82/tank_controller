@@ -65,6 +65,19 @@ def define_grid():
 
     return upload(line_vertices), len(line_vertices) // 3
 
+def bind_model(pos_vbo, nrm_vbo):
+    glEnable(GL_LIGHTING)
+    glEnableClientState(GL_NORMAL_ARRAY)
+    glBindBuffer(GL_ARRAY_BUFFER, pos_vbo)
+    glVertexPointer(3, GL_FLOAT, 0, None)
+    glBindBuffer(GL_ARRAY_BUFFER, nrm_vbo)
+    glNormalPointer(GL_FLOAT, 0, None)
+
+def draw_model(pos_vbo, nrm_vbo, m_count):
+    bind_model(pos_vbo, nrm_vbo)
+    glDrawArrays(GL_TRIANGLES, 0, m_count)
+
+
 
 def main_loop():
 
@@ -80,6 +93,14 @@ def main_loop():
     
     # CARGA MODELO
     base = os.path.dirname(os.path.abspath(__file__))
+
+    # LUZ (solo se activa mientras se dibuja el modelo)
+    glEnable(GL_LIGHT0)
+    glLightfv(GL_LIGHT0, GL_AMBIENT, (0.30, 0.30, 0.30, 1.0))
+    glLightfv(GL_LIGHT0, GL_DIFFUSE, (0.85, 0.85, 0.85, 1.0))
+    glLightModeli(GL_LIGHT_MODEL_TWO_SIDE, GL_TRUE)
+    glEnable(GL_COLOR_MATERIAL)
+    glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE)
 
     # DIBUJAR GRID
     line_vbo, line_count = define_grid()
@@ -124,20 +145,33 @@ def main_loop():
                     running = False
 
 
+        keys = pygame.key.get_pressed()
+
+        if keys[K_m]:
+            tower_y_rot += 40.0 * dt
+        elif keys[K_n]:
+            tower_y_rot -= 40.0 * dt
+
+        if keys[K_f]:
+            scene_x_rot += 40.0 * dt
+        elif keys[K_g]:
+            scene_x_rot -= 40.0 * dt
+
+
+
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
 
         # WIREFRAME
         #glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
         #glLineWidth(1.1)
-        #glRotatef(0.2, 0.0, 1.0, 0.0)
 
-        '''# POSICION DE CAMARA
-        glLoadIdentity()
-        glTranslatef(0.0, 0.0, -10.0)
-        glRotatef(scene_x_rot, 1.0, 0.0, 0.0)
-        glLightfv(GL_LIGHT0, GL_POSITION, (0.3, 1.0, 0.5, 0.0))   # luz fija en el mundo
-        glRotatef(angle, 0, 1, 0)
-        #glScalef(scale,scale,scale)'''
+        # POSICION DE CAMARA
+        #glLoadIdentity()
+        #glTranslatef(0.0, 0.0, -10.0)
+        glRotatef(25.0 * dt, 0.0, 1.0, 0.0)
+        #glLightfv(GL_LIGHT0, GL_POSITION, (0.3, 1.0, 0.5, 0.0))   # luz fija en el mundo
+        #glRotatef(angle, 0, 1, 0)
+        #glScalef(scale,scale,scale)
 
         # --- GRID ---
         #glDisable(GL_LIGHTING)
@@ -147,9 +181,21 @@ def main_loop():
         glVertexPointer(3, GL_FLOAT, 0, None)
         glDrawArrays(GL_LINES, 0, line_count)
 
+        # -------------- RENDERIZADO MODELOS ----------------
+        glPushMatrix()
+        glColor3f(0.35, 0.65, 0.35)
+        glTranslatef(0.0, ground, 0.0)
+        draw_model(model_pos_vbo,model_nrm_vbo,model_count)
+        glPushMatrix()
+        glRotatef(tower_y_rot, 0.0, 1.0, 0.0)
+        draw_model(model_pos_vbo2,model_nrm_vbo2,model_count2)
+        glPopMatrix()
+        glPopMatrix()
+        # ----------------------------------------------------
+        
+        glDisableClientState(GL_NORMAL_ARRAY)
+        glDisableClientState(GL_VERTEX_ARRAY)
 
-
-    
         pygame.display.flip()
         clock.tick(60)
  
