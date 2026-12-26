@@ -385,25 +385,28 @@ def main_loop(args):
 
                 elif e.key == K_UP:
                     moving = True
+                    braking = False
                     new_direction = 'front'
                     stop_rate_x = stop_rate_z = 0.0000
                     resetting = False
 
                 elif e.key == K_DOWN:
                     moving = True
+                    braking = False
                     new_direction = 'back'
                     stop_rate_x = stop_rate_z = 0.0000
                     resetting = False
 
                 elif e.key == K_LEFT:
                     moving = True
+                    braking = False
                     new_direction = 'left'
                     stop_rate_x = stop_rate_z = 0.0000
                     resetting = False
 
                 elif e.key == K_RIGHT:
                     moving = True
-                    #model_angle = 90
+                    braking = False
                     new_direction = 'right'
                     stop_rate_x = stop_rate_z = 0.0000
                     resetting = False
