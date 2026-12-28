@@ -307,7 +307,7 @@ def main_loop(args):
     #---------------------------------------
 
     bullets = []
-    yaw_values = {'front':-0.05, 'back': 0.05, 'right': 0.05, 'left': -0.05}
+    yaw_values = {'front':-0.06, 'back': 0.06, 'right': 0.06, 'left': -0.06}
     stop_init = False
 
     clock = pygame.time.Clock()
@@ -597,10 +597,17 @@ def main_loop(args):
            
            # EFECTO INERCIA EN CAMBIO DE DIRECCION ======================================
            if grid_mov_z != 0.0 and (direction == 'front' or direction == 'back'):
-               grid_mov_z += yaw_values[direction]
+               if new_direction in ('front', 'back'):
+                   grid_mov_z += yaw_values[direction]
+               else:
+                   grid_mov_z += yaw_values[direction]/2
+
 
            elif grid_mov_x != 0.0 and (direction == 'right' or direction == 'left'):
-               grid_mov_x += yaw_values[direction]
+               if new_direction in ('right', 'left'):
+                   grid_mov_x += yaw_values[direction]
+               else:
+                   grid_mov_x += yaw_values[direction]/2
            # ============================================================================
 
         if not resetting:
