@@ -412,9 +412,6 @@ def main_loop(args):
                 elif e.key == K_h:
                     hide_info = not hide_info
 
-                elif e.key == K_j:
-                    hide_info = not hide_info
-
                 elif e.key == K_s:
                     stop_camera = not stop_camera
 
