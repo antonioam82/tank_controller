@@ -113,22 +113,22 @@ def draw_model(path):
             glVertex3fv(v[vertex])
     glEnd()
 
-def setup_view_ortho(display):
+'''def setup_view_ortho(display):
     glMatrixMode(GL_PROJECTION)
     #glLoadIdentity()
     aspect_ratio = display[0] / display[1]
     ortho_size = 10
     glOrtho(-ortho_size * 0.5 * aspect_ratio, ortho_size * 0.5 * aspect_ratio, -ortho_size * 0.5, ortho_size * 0.5, -50, 50)
     glMatrixMode(GL_MODELVIEW)
-    glLoadIdentity()
+    glLoadIdentity()'''
 
-def setup_view_perspective(display):
+'''def setup_view_perspective(display):
     glMatrixMode(GL_PROJECTION)
     glLoadIdentity()
     gluPerspective(50, (display[0] / display[1]), 0.1, 80)#50.0)
     glMatrixMode(GL_MODELVIEW)
     #glLoadIdentity()
-    #glTranslatef(0.0, 0.0, -10.0)
+    #glTranslatef(0.0, 0.0, -10.0)'''
 
 def show_controls():
     print("\n--------------------- Controls ---------------------")
@@ -175,15 +175,6 @@ def draw_text(font, x, y, text):
     textData = pygame.image.tostring(textSurface, "RGBA", True)
     glWindowPos2d(x, y)
     glDrawPixels(textSurface.get_width(), textSurface.get_height(), GL_RGBA, GL_UNSIGNED_BYTE, textData)
-
-'''def stop_movement(direction):
-    stop_rate_z = 0.0000
-    stop_rate_x = 0.0000
-    if direction == 'front' or direction == 'back':
-        stop_rate_z = 0.01
-    elif direction == 'right' or direction == 'left':
-        stop_rate_x = 0.01
-    return stop_rate_x, stop_rate_z'''
 
 
 # ================= MAIN LOOP =================
@@ -489,7 +480,12 @@ def main_loop(args):
         '''if keys[K_i]:       ################33
             last_cam_pos_x += 6.0 * dt
         elif keys[K_u]:
-            last_cam_pos_x -= 6.0 * dt'''
+            last_cam_pos_x -= 6.0 * dt
+        if keys[K_j]:
+            last_cam_pos_z += 6.0 * dt
+        elif keys[K_k]:
+            last_cam_pos_z -= 6.0 * dt
+        ###################################### '''
 
         if keys[K_p]:
             y += 6.0 * dt
