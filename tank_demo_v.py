@@ -111,7 +111,7 @@ def setup_view_perspective(display):
     #glTranslatef(0.0, 0.0, -10.0)
 
 def show_controls():
-    print("\n------------------------ Controls ------------------------")
+    print("\n----------------------- Controls ------------------------")
 
     print("\nKeyboard Controls (Tank Movement):")
     print("  - Up Arrow: Move tank forward")
