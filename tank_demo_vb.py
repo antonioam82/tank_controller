@@ -165,6 +165,7 @@ def show_controls():
     print("\nOther Controls")
     print("  - C Key: Stop tank movement")
     print("  - L Key: Reset entire scene")
+    print("  - H Key: Toggle the visibility of on-screen information")
     print("  - ESC Key: Exit the program")
 
     print("\n----------------------------------------------------")
@@ -427,9 +428,6 @@ def main_loop(args):
                 elif e.key == K_h:
                     hide_info = not hide_info
 
-                elif e.key == K_j:
-                    hide_info = not hide_info
-
                 elif e.key == K_s:
                     stop_camera = not stop_camera
 
@@ -488,10 +486,15 @@ def main_loop(args):
             #if rot_x > 0.1:
             rot_x -= ROT_X_SPEED * dt
 
+        '''if keys[K_i]:       ################33
+            last_cam_pos_x += 6.0 * dt
+        elif keys[K_u]:
+            last_cam_pos_x -= 6.0 * dt'''
+
         if keys[K_p]:
             y += 6.0 * dt
         elif keys[K_o]:
-            y -= 6.0 * dt
+            y -= 6.0 * dt 
 
 
         if direction == 'front' or direction == 'right':
