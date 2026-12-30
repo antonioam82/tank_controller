@@ -476,16 +476,18 @@ def main_loop(args):
             #glRotatef(rot_x, 1.0, 0.0, 0.0)
             #if rot_x > 0.1:
             rot_x -= ROT_X_SPEED * dt
+        
+        if stop_camera:
 
-        '''if keys[K_i]:       ################33
-            last_cam_pos_x += 6.0 * dt
-        elif keys[K_u]:
-            last_cam_pos_x -= 6.0 * dt
-        if keys[K_j]:
-            last_cam_pos_z += 6.0 * dt
-        elif keys[K_k]:
-            last_cam_pos_z -= 6.0 * dt
-        ###################################### '''
+            if keys[K_i]:       ################33
+                last_cam_pos_x -= 6.0 * dt
+            elif keys[K_u]:
+                last_cam_pos_x += 6.0 * dt
+            if keys[K_j]:
+                last_cam_pos_z -= 6.0 * dt
+            elif keys[K_k]:
+                last_cam_pos_z += 6.0 * dt
+        ###################################### 
 
         if keys[K_p]:
             y += 6.0 * dt
