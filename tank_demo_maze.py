@@ -86,14 +86,16 @@ def main_loop():
     glMatrixMode(GL_PROJECTION)
     glLoadIdentity()
     gluPerspective(45, (800 / 600), 0.1, 90.0)
-    glTranslatef(0.0, 0.0, -10.0)
+    glMatrixMode(GL_MODELVIEW)
+    #glTranslatef(0.0, 0.0, -10.0)
 
     glEnable(GL_DEPTH_TEST)
-    glRotatef(35.0, 1.0, 0.0, 0.0)
+    glEnable(GL_NORMALIZE)
+    #glRotatef(35.0, 1.0, 0.0, 0.0)
 
     # WIREFRAME
-    glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
-    glLineWidth(1.1)
+    #glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)
+    #glLineWidth(1.1)
     
     # CARGA MODELO
     base = os.path.dirname(os.path.abspath(__file__))
@@ -134,6 +136,7 @@ def main_loop():
     tower_y_rot = 0.0
     scene_x_rot = 35.0
     scale = 1.0
+    scene_y_rot = 0.0
 
     running = True
     while running:
@@ -167,15 +170,23 @@ def main_loop():
             scale = max(scale * math.exp(-15.0 * dt), 0.1)
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
-        
-        # ROTACION ESCENA (Y)
-        glRotatef(15.0 * dt, 0.0, 1.0, 0.0)
-        
+
+        # CAMARA Y ROTACION DE LA ESCENA
+        scene_y_rot += 15.0 * dt
+        glLoadIdentity()
+        glTranslatef(0.0, 0.0, -10.0)
+
+        # FUENTE DE LUZ
+        glLightfv(GL_LIGHT0, GL_POSITION, (0.3, 1.0, 0.5, 0.0))
+
+        glRotatef(scene_x_rot, 1.0, 0.0, 0.0)
+        glRotatef(scene_y_rot, 0.0, 1.0, 0.0)
+
         glPushMatrix()
         glScalef(scale, scale, scale)
 
         # --- GRID ---
-        #glDisable(GL_LIGHTING)
+        glDisable(GL_LIGHTING)
         glEnableClientState(GL_VERTEX_ARRAY)
         glColor3f(1.0, 1.0, 1.0)
         glBindBuffer(GL_ARRAY_BUFFER, line_vbo)
